@@ -3,7 +3,7 @@
 ### Коллекция "Users"
 #### Назначение 
 Хранит данные о пользователях  
-![nosql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
+![nosql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/nosql-schema.jpg)
 #### Содержание полей и расчет объема
 ```
 User: {                      // Общий размер - 119 байт
@@ -150,3 +150,5 @@ Payment: {                 // Общий размер - 311
     UserId: ObjectId       // ID пользователя - 12 байт
 }
 ```
+
+![sql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
