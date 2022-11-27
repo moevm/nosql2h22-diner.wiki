@@ -24,11 +24,11 @@ User: {                      // Общий размер - 119 байт
 #### Содержание полей
 ```
 AuthInfo: {                 //
-    _id: ObjectId,          //
-    CreatedAt: Date,        //
-    UpdatedAt: Date,        //
-    PasswordHash: String,   //
-    UserId: ObjectId        //
+    _id: ObjectId,          // ID - 12 байт 
+    CreatedAt: Date,        // Дата создания объекта - 8 байт
+    UpdatedAt: Date,        // Дата обновления объекта - 8 байт
+    PasswordHash: String,   // Хэш пароля - 44 байт
+    UserId: ObjectId        // ID - 12 байт
 }
 ```
 
