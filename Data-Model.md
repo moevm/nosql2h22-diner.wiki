@@ -3,28 +3,149 @@
 #### Назначение 
 Хранит данные о пользователях  
 
+#### Пример документа
+```
+User: {                      // 
+    _id: ObjectId,           // 
+    CreatedAt: Date,         //
+    UpdatedAt: Date,         //
+    FullName: String,        //
+    Login: String,           //
+    Role: Enum,              //
+    Status: Enum,            //
+    ShiftId: ObjectId        //
+}
+```
+
+### Коллекция "AuthInfos"
+#### Назначение 
+Хранит хеши паролей пользователей  
+
 #### Содержание полей
 ```
-{
-  "_id": {
-    "$oid": "6376c8038d02665f55516e3b"
-  },
-  "CreatedAt": { // Дата создания
-    "$date": {
-      "$numberLong": "-62135596800000"
-    }
-  },
-  "UpdatedAt": { // дата обновления
-    "$date": {
-      "$numberLong": "1669072224777"
-    }
-  },
-  "FullName": "Michael Sereniti", // имя пользователя
-  "Login": "m.sereniti", // логин 
-  "Role": 0, // роль ()
-  "Status": 2, // статус пользователя () 
-  "ShiftId": { // ID смены
-    "$oid": "6376c8038d02665f55516e3e"
-  }
+AuthInfo: {                 //
+    _id: ObjectId,          //
+    CreatedAt: Date,        //
+    UpdatedAt: Date,        //
+    PasswordHash: String,   //
+    UserId: ObjectId        //
+}
+```
+
+### Коллекция "Shifts"
+#### Назначение 
+Хранит данные о рабочих сменах пользователей  
+
+#### Содержание полей // TODO придумать другое название
+```
+Shift: {                      //
+    _id: ObjectId,            //
+    CreatedAt: Date,          //
+    UpdatedAt: Date,          //
+    UserId: ObjectId,         //
+    TargetWeekId: ObjectId,   //
+    Weeks: Array<ObjectId>    //
+}
+```
+
+### Коллекция "Weeks"
+#### Назначение 
+Хранит данные о расписание рабочего времени пользователей на недели  
+#### Содержание полей // TODO придумать другое название
+```
+Week: {                   //
+    _id: ObjectId,        //
+    CreatedAt: Date,      //
+    UpdatedAt: Date,      // 
+    Monday: Number,       //
+    Tuesday: Number,      //
+    Wednesday: Number,    //
+    Thursday: Number,     //
+    Friday: Number,       //
+    Saturday: number,     //
+    Sunday: Number,       //
+    ShiftId: ObjectId     //
+}
+```
+
+### Коллекция "Comments"
+#### Назначение 
+Хранит данные о комментариях  
+#### Содержание полей // TODO придумать другое название
+```
+Comment: {                 //
+    _id: ObjectId,         //
+    CreatedAt: Date,       //
+    UpdatedAt: Date,       //
+    Content: String,       //
+    UserId: ObjectId,      //
+    DishId: ObjectId,      //
+    ResourceId: ObjectId   //
+}
+```
+
+### Коллекция "Dishes"
+#### Назначение 
+Хранит данные о блюдах
+#### Содержание полей // TODO придумать другое название
+```
+Dish: {                   //
+    _id: ObjectId,        //
+    CreatedAt: Date,      //
+    UpdatedAt: Date,      //
+    Name: String,         //
+    Description: String,  //
+    Price: Number,        //
+    DishType: Enum,       //
+    Comments: ObjectId    //
+}
+```
+
+### Коллекция "Resources"
+#### Назначение 
+Хранит данные об ингредиентах 
+#### Содержание полей // TODO придумать другое название
+```
+Resource: {              //
+    _id: ObjectId,       //
+    CreatedAt: Date,     //
+    UpdatedAt: Date,     //
+    Name: String,        //
+    Amount: Number,      //
+    Unit: Enum,          //
+    Comments: ObjectId   //
+}
+```
+
+### Коллекция "DishResources"
+#### Назначение 
+Хранит данные о связи между блюдами и необходимыми для них ингредиентами 
+#### Содержание полей // TODO придумать другое название
+```
+DishResource: {
+    _id: ObjectId,
+    CreatedAt: Date,
+    UpdatedAt: Date,
+    Required: Number,
+    DishId: ObjectId,
+    ResourceId: ObjectId
+}
+```
+
+### Коллекция "Payments"
+#### Назначение 
+Хранит данные об оплатах
+#### Содержание полей // TODO придумать другое название
+```
+Payment: {
+    _id: ObjectId,
+    CreatedAt: Date,
+    UpdatedAt: Date,
+    Status: Enum,
+    Type: Enum,
+    Price: Number,
+    Description: String,
+    Number: Number,
+    UserId: ObjectId
 }
 ```
