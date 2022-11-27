@@ -137,15 +137,15 @@ DishResource: {            //
 Хранит данные об оплатах
 #### Содержание полей // TODO придумать другое название
 ```
-Payment: {
+Payment: {                 //
     _id: ObjectId,         //
     CreatedAt: Date,       //
-    UpdatedAt: Date,
-    Status: Enum,
-    Type: Enum,
-    Price: Number,
-    Description: String,
-    Number: Number,
-    UserId: ObjectId
+    UpdatedAt: Date,       //
+    Status: Enum,          //
+    Type: Enum,            //
+    Price: Number,         //
+    Description: String,   //
+    Number: Number,        //
+    UserId: ObjectId       //
 }
 ```
