@@ -151,4 +151,64 @@ Payment: {                 // Общий размер - 311
 }
 ```
 
+## Примеры запросов
+
+Авторизация:
+``` js
+const { login, password } = body;
+const coolHashOfBorisesPassword = hashWithSalt(password, someSaltFromConfig);
+const user = db.Users.find({ Login: login });
+
+const isAuthenticated = !!(db.AuthInfo.find({
+        PasswordHash: coolHashOfBorisesPassword,
+        UserId: user.Id,
+      }))
+```
+
+Поиск по имени или логину с неполным совпадением пользователя:
+
+```js
+const users = db.Users.find( { '$or': [ { FullName: /Bori/i }, { Login: /Bori/i } ] } )
+```
+
+Поиск недель работников, которые работают в неделю с 27 ноября с 14:00 до 17:00 в любой день:
+
+```js
+const weeks = db.Weeks.find( command: {
+      find: 'Weeks',
+      filter: {
+        '$or': [
+          { Monday: { '$bitsAnySet': Long("130048") } },
+          { Tuesday: { '$bitsAnySet': Long("130048") } },
+          { Wednesday: { '$bitsAnySet': Long("130048") } },
+          { Thursday: { '$bitsAnySet': Long("130048") } },
+          { Friday: { '$bitsAnySet': Long("130048") } },
+          { Saturday: { '$bitsAnySet': Long("130048") } },
+          { Sunday: { '$bitsAnySet': Long("130048") } }
+        ],
+        CreatedAt: ISODate("2022-11-27T00:00:00.000Z"),
+      },
+      '$db': 'DinerDB',
+      lsid: { id: new UUID("c9db7da0-705a-47c8-b9ed-d41d43dfb732") }
+    })
+```
+
+Поиск по названию блюда и его типу:
+
+```js
+const dish = db.Dishes.find( { Name: /Onion/i, DishType: 0 } )
+```
+
+Поиск выплаты по параметрам:
+
+```js
+const payments = db.Payments.find({ Number: 2, Price: { '$gte': 50, '$lte': 378 } })
+```
+
+Запрос на обновление ресурса:
+
+Обновление недели и смены:
+
+
+## Реляционная модель данных
 ![sql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
