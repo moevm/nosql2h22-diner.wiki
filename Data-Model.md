@@ -53,18 +53,18 @@ Shift: {                      // Общий размер - 724 байт
 Хранит данные о расписание рабочего времени пользователей на недели  
 #### Содержание полей // TODO придумать другое название
 ```
-Week: {                   //
-    _id: ObjectId,        //
-    CreatedAt: Date,      //
-    UpdatedAt: Date,      // 
-    Monday: Number,       //
-    Tuesday: Number,      //
-    Wednesday: Number,    //
-    Thursday: Number,     //
-    Friday: Number,       //
-    Saturday: number,     //
-    Sunday: Number,       //
-    ShiftId: ObjectId     //
+Week: {                   // Общий размер - 68 байт
+    _id: ObjectId,        // ID - 12 байт
+    CreatedAt: Date,      // Дата создания объекта - 8 байт
+    UpdatedAt: Date,      // Дата обновления объекта - 8 байт 
+    Monday: Number,       // 32 битное число - 4 байта
+    Tuesday: Number,      // 32 битное число - 4 байта
+    Wednesday: Number,    // 32 битное число - 4 байта
+    Thursday: Number,     // 32 битное число - 4 байта
+    Friday: Number,       // 32 битное число - 4 байта
+    Saturday: number,     // 32 битное число - 4 байта
+    Sunday: Number,       // 32 битное число - 4 байта
+    ShiftId: ObjectId     // ID - 12 байт
 }
 ```
 
@@ -73,14 +73,14 @@ Week: {                   //
 Хранит данные о комментариях  
 #### Содержание полей // TODO придумать другое название
 ```
-Comment: {                 //
-    _id: ObjectId,         //
-    CreatedAt: Date,       //
-    UpdatedAt: Date,       //
-    Content: String,       //
-    UserId: ObjectId,      //
-    DishId: ObjectId,      //
-    ResourceId: ObjectId   //
+Comment: {                 // Общий размер - 724 байт
+    _id: ObjectId,         // ID - 12 байт
+    CreatedAt: Date,       // Дата создания объекта - 8 байт
+    UpdatedAt: Date,       // Дата обновления объекта - 8 байт
+    Content: String,       // Текст комментария (255 символов) - 255 байт
+    UserId: ObjectId,      // ID пользователя - 12 байт
+    DishId: ObjectId,      // ID блюда - 12 байт
+    ResourceId: ObjectId   // ID ингредиента - 12 байт
 }
 ```
 
