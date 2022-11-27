@@ -19,10 +19,10 @@
       "$numberLong": "1669072224777"
     }
   },
-  "FullName": "Michael Sereniti",
-  "Login": "m.sereniti",
-  "Role": 0,
-  "Status": 2,
+  "FullName": "Michael Sereniti", //string
+  "Login": "m.sereniti", //string
+  "Role": 0, //number
+  "Status": 2, // number
   "ShiftId": {
     "$oid": "6376c8038d02665f55516e3e"
   }
