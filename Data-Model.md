@@ -122,13 +122,13 @@ Resource: {              //
 Хранит данные о связи между блюдами и необходимыми для них ингредиентами 
 #### Содержание полей // TODO придумать другое название
 ```
-DishResource: {
-    _id: ObjectId,
-    CreatedAt: Date,
-    UpdatedAt: Date,
-    Required: Number,
-    DishId: ObjectId,
-    ResourceId: ObjectId
+DishResource: {            //
+    _id: ObjectId,         //
+    CreatedAt: Date,       //
+    UpdatedAt: Date,       //
+    Required: Number,      //
+    DishId: ObjectId,      //
+    ResourceId: ObjectId   //
 }
 ```
 
