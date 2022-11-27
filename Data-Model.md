@@ -138,8 +138,8 @@ DishResource: {            //
 #### Содержание полей // TODO придумать другое название
 ```
 Payment: {
-    _id: ObjectId,
-    CreatedAt: Date,
+    _id: ObjectId,         //
+    CreatedAt: Date,       //
     UpdatedAt: Date,
     Status: Enum,
     Type: Enum,
