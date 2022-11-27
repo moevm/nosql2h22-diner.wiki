@@ -5,15 +5,15 @@
 
 #### Пример документа
 ```
-User: {                      // 
-    _id: ObjectId,           // 
-    CreatedAt: Date,         //
-    UpdatedAt: Date,         //
-    FullName: String,        //
-    Login: String,           //
-    Role: Enum,              //
-    Status: Enum,            //
-    ShiftId: ObjectId        //
+User: {                      // Общий размер - 119 байт
+    _id: ObjectId,           // ID - 12 байт
+    CreatedAt: Date,         // Дата создания объекта - 8 байт
+    UpdatedAt: Date,         // Дата обновления объекта - 8 байт
+    FullName: String,        // ФИО пользователя (60 символов) - 60 байт 
+    Login: String,           // Логин пользователя (11) - 11 байт
+    Role: Enum,              // Роль пользователя - 4 байта 
+    Status: Enum,            // Статус пользователя - 4 байта
+    ShiftId: ObjectId        // ID смены пользователя - 12 байт
 }
 ```
 
@@ -38,9 +38,9 @@ AuthInfo: {                 //
 
 #### Содержание полей // TODO придумать другое название
 ```
-Shift: {                      //
-    _id: ObjectId,            //
-    CreatedAt: Date,          //
+Shift: {                      // Общий размер - 119 байт
+    _id: ObjectId,            // ID - 12 байт
+    CreatedAt: Date,          // 
     UpdatedAt: Date,          //
     UserId: ObjectId,         //
     TargetWeekId: ObjectId,   //
