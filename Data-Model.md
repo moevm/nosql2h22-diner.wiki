@@ -154,6 +154,8 @@ Payment: {                 // Общий размер - 311
 ## Примеры запросов
 
 Авторизация:
+Количество запросов - 2;
+Количество коллекций - 2;
 ``` js
 const { login, password } = body;
 const coolHashOfBorisesPassword = hashWithSalt(password, someSaltFromConfig);
@@ -166,13 +168,15 @@ const isAuthenticated = !!(db.AuthInfo.find({
 ```
 
 Поиск по имени или логину с неполным совпадением пользователя:
-
+Количество запросов - 1;
+Количество коллекций - 1;
 ```js
 const users = db.Users.find( { '$or': [ { FullName: /Bori/i }, { Login: /Bori/i } ] } )
 ```
 
 Поиск недель работников, которые работают в неделю с 27 ноября с 14:00 до 17:00 в любой день:
-
+Количество запросов - 1;
+Количество коллекций - 1;
 ```js
 const weeks = db.Weeks.find( command: {
       find: 'Weeks',
@@ -194,21 +198,62 @@ const weeks = db.Weeks.find( command: {
 ```
 
 Поиск по названию блюда и его типу:
-
+Количество запросов - 1;
+Количество коллекций - 1;
 ```js
 const dish = db.Dishes.find( { Name: /Onion/i, DishType: 0 } )
 ```
 
 Поиск выплаты по параметрам:
-
+Количество запросов - 1;
+Количество коллекций - 1;
 ```js
 const payments = db.Payments.find({ Number: 2, Price: { '$gte': 50, '$lte': 378 } })
 ```
 
 Запрос на обновление ресурса:
-
+Количество запросов - 1;
+Количество коллекций - 1;
+```js
+db.Resources.update({ _id: ObjectId("6378db7b081e47d1c8a01238") }, {
+        _id: ObjectId("6378db7b081e47d1c8a01238"),
+        CreatedAt: ISODate("2022-11-19T13:34:51.835Z"),
+        UpdatedAt: ISODate("2022-11-27T18:44:36.529Z"),
+        Name: 'Onions',
+        Amount: 10,
+        Unit: 0,
+        Comments: null
+      } )
+```
 Обновление недели и смены:
-
+Количество запросов - 2;
+Количество коллекций - 2;
+```js
+db.Weeks.update({ _id: ObjectId("637985ef6808797f53c33ed5") }, {
+        _id: ObjectId("637985ef6808797f53c33ed5"),
+        CreatedAt: ISODate("2022-11-27T00:00:00.000Z"),
+        UpdatedAt: ISODate("2022-11-27T18:46:26.485Z"),
+        Monday: 262016,
+        Tuesday: 2097136,
+        Wednesday: 0,
+        Thursday: 134217696,
+        Friday: 0,
+        Saturday: 0,
+        Sunday: 2097120,
+        ShiftId: ObjectId("6376c8038d02665f55516e3e")
+      },
+      multi: false,
+      upsert: false
+    });
+db.Shifts.update({ _id: ObjectId("6376c8038d02665f55516e3e") }, {
+        _id: ObjectId("6376c8038d02665f55516e3e"),
+        CreatedAt: ISODate("2022-11-17T23:47:15.507Z"),
+        UpdatedAt: ISODate("2022-11-27T18:46:26.490Z"),
+        UserId: ObjectId("6376c8038d02665f55516e3b"),
+        TargetWeekId: ObjectId("63795aa73b6dbf0f222c5991"),
+        Weeks: [ '637985ef6808797f53c33ed5' ]
+      })
+```
 
 ## Реляционная модель данных
 ![sql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
