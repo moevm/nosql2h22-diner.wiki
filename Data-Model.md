@@ -3,7 +3,7 @@
 ### Коллекция "Users"
 #### Назначение 
 Хранит данные о пользователях  
-
+![nosql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
 #### Содержание полей и расчет объема
 ```
 User: {                      // Общий размер - 119 байт
