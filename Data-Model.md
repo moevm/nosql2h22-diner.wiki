@@ -89,7 +89,7 @@ Comment: {                 // Общий размер - 319 байт
 Хранит данные о блюдах
 #### Содержание полей // TODO придумать другое название
 ```
-Dish: {                   //
+Dish: {                   // ф
     _id: ObjectId,        //
     CreatedAt: Date,      //
     UpdatedAt: Date,      //
