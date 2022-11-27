@@ -38,13 +38,13 @@ AuthInfo: {                 // Общий размер - 64 байта
 
 #### Содержание полей // TODO придумать другое название
 ```
-Shift: {                      // Общий размер - 119 байт
+Shift: {                      // Общий размер - 724 байт
     _id: ObjectId,            // ID - 12 байт
-    CreatedAt: Date,          // 
-    UpdatedAt: Date,          //
-    UserId: ObjectId,         //
-    TargetWeekId: ObjectId,   //
-    Weeks: Array<ObjectId>    //
+    CreatedAt: Date,          // Дата создания объекта - 8 байт
+    UpdatedAt: Date,          // Дата обновление объекта - 8 байт
+    UserId: ObjectId,         // ID пользователя - 12 байт
+    TargetWeekId: ObjectId,   // ID текущей недели - 12 байт
+    Weeks: Array<ObjectId>    // список ID прошедших недель - 672 байт (12 байт * 56 недель)
 }
 ```
 
