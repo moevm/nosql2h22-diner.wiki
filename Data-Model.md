@@ -162,6 +162,8 @@ Payment: {                 // Общий размер - 311
 
 Тогда, чистый объем равен $N_{payment} = 299$
 
+Общий чистый объем = $N_{user} + $N_{authInfo} + $N_{shift} + $N_{week} + $N_{dish} + $N_{resource} + $N_{dishResource} + $N_{payment} = 7297
+
 ## Примеры запросов
 
 Авторизация:
