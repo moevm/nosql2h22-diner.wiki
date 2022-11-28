@@ -328,4 +328,13 @@ where lower("d".name) like lower('%Onion%') AND "d".dish_type = 2;
 --- Поиск выплаты по параметрам:
 select * from payment as "p" where "p".Number = 2 and "p".Price >= 50 AND "p".Price <= 378;
 
+--- Обновление ингредиента
+update resources
+SET created_at = '2022-11-19T13:34:51.835Z',
+    updated_at = '2022-11-27T18:44:36.529Z',
+    name = 'new name',
+    amount = 1000,
+    unit = 0,
+    comment = null
+where id = '6378db7b081e47d1c8a01238'
 ```
