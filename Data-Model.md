@@ -75,11 +75,7 @@ Week: {                   // Общий размер - 68 байт
 #### Содержание полей и расчет объема
 ```
 Comment: {                 // Общий размер - 319 байт
-    _id: ObjectId,         // ID - 12 байт
-    CreatedAt: Date,       // Дата создания объекта - 8 байт
-    UpdatedAt: Date,       // Дата обновления объекта - 8 байт
-    Content: String,       // Текст комментария (255 символов) - 255 байт
-    UserId: ObjectId,      // ID пользователя - 12 байт
+    
     DishId: ObjectId,      // ID блюда - 12 байт
     ResourceId: ObjectId   // ID ингредиента - 12 байт
 }
@@ -98,7 +94,13 @@ Dish: {                   // Общий размер - 335 байт
     Description: String,  // Описание (255 символов) - 255 байт
     Price: Number,        // Цена - 4 байта
     DishType: Enum,       // Тип блюда - 4 байта
-    Comments: ObjectId    // список ID комментариев - 12 байт * n комментариев
+    Comments: {
+        _id: ObjectId,         // ID - 12 байт
+        CreatedAt: Date,       // Дата создания объекта - 8 байт
+        UpdatedAt: Date,       // Дата обновления объекта - 8 байт
+        Content: String,       // Текст комментария (255 символов) - 255 байт
+        UserId: ObjectId,      // ID пользователя - 12 байт
+    }
 }
 ```
 
