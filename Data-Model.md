@@ -162,11 +162,11 @@ Payment: {                 // Общий размер - 311
 
 Тогда, чистый объем равен $N_{payment} = 299$
 
-Общий чистый объем $N_{clear} = $N_{user} + $N_{authInfo} + $N_{shift} + $N_{week} + $N_{dish} + $N_{resource} + $N_{dishResource} + $N_{payment} = 7297
+Общий чистый объем $N_{clear} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7297$
 
-Общий фактический объем $N_{fact} = $N_{user} + $N_{authInfo} + $N_{shift} + $N_{week} + $N_{dish} + $N_{resource} + $N_{dishResource} + $N_{payment} = 7633
+Общий фактический объем $N_{fact} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7633$
 
-Отношение чистого и фактического объема $N_{fact}/N_{clear} = 1,04  
+Отношение чистого и фактического объема $N_{fact}/N_{clear} = 1,04$  
 
 ## Примеры запросов
 
