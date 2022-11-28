@@ -337,4 +337,25 @@ set created_at = '2022-11-19T13:34:51.835Z',
     unit = 0,
     comment = null
 where id = '6378db7b081e47d1c8a01238'
+
+--- Обновление расписания
+update weeks
+SET created_at = '2022-11-19T13:34:51.835Z',
+    updated_at = '2022-11-27T18:44:36.529Z',
+    monday = 262016,
+    tuesday = 2097136,
+    wednesday = 0,
+    thursday = 134217696,
+    friday: 0,
+    saturday: 0,
+    sunday: 2097120,
+    shift_id = '6376c8038d02665f55516e3e'
+where id = '637985ef6808797f53c33ed5'
+update shifts
+SET created_at = '2022-11-19T13:34:51.835Z',
+    updated_at = '2022-11-27T18:44:36.529Z',
+    user_id = '6376c8038d02665f55516e3b',
+    target_week_id = '637985ef6808797f53c33ed5',
+    weeks = ['637985ef6808797f53c33ed5']
+where id = '6378db7b081e47d1c8a01238'
 ```
