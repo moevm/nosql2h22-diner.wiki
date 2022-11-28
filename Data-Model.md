@@ -287,3 +287,45 @@ db.Shifts.update({ _id: ObjectId("6376c8038d02665f55516e3e") }, {
 * Таблица Paymants - 311 байт
 
 Общий фактический объем $N_{fact} = 5123$
+
+## Примеры запросов
+```sql
+
+--- Авторизация запроса
+select "u".id, "au".id, login, password_hash
+from users as "u"
+join auth_infos "au" on "au".id = "u".id
+where "u".login = 'some_login' AND "au".password_hash = 'given_hash'
+limit 1;
+
+--- Поиск пользователя по заданному логину или паролю
+select *
+from users as "u"
+where lower("u".full_name) like lower('%Bori%') or lower("u".login) like lower('%Bori%');
+
+--- Поиск недель работников, которые работают в неделю с 27 ноября с 14:00 до 17:00 в любой день
+with q as (select "u".id
+from weeks as "w"
+left join user "u" on "u".ShiftId = "w".ShiftId
+where
+    w.sunday & 130048 = 1 OR
+    w.monday & 130048 = 1 OR
+    w.tuesday & 130048 = 1 OR
+    w.wednesday & 130048 = 1 OR
+    w.thursday & 130048 = 1 OR
+    w.friday & 130048 = 1 OR
+    w.saturday & 130048 = 1
+    AND w.created_at = "2022-11-27T00:00:00.000Z")
+select *
+from user
+where u.id in q;
+
+--- Поиск блюда из категории с подходящим названием
+select *
+from dishes as "d"
+where lower("d".name) like lower('%Onion%') AND "d".dish_type = 2;
+
+--- Поиск выплаты по параметрам:
+select * from payment as "p" where "p".Number = 2 and "p".Price >= 50 AND "p".Price <= 378;
+
+```
