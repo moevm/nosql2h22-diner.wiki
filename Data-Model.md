@@ -274,3 +274,16 @@ db.Shifts.update({ _id: ObjectId("6376c8038d02665f55516e3e") }, {
 
 ## Реляционная модель данных
 ![sql-schema](https://raw.githubusercontent.com/moevm/nosql2h22-diner/dev/images/sql.jpg)
+
+### Фактический объем таблиц
+Таблица Users - 119 байт
+Таблица AuthInfos - 64 байта
+Таблица Shifts - 724 байта
+Таблица Weeks - 68 байт
+Таблица Dishes - 443 байта
+Таблица Resources - 188 байт
+Таблица DishResources - 56 байт
+Таблица Comments - 3070 байт
+Таблица Paymants - 311 байт
+
+Общий фактический объем $N_{fact} = 5123
