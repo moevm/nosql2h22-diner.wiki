@@ -164,9 +164,9 @@ Payment: {                 // Общий размер - 311
 
 Общий чистый объем $N_{clear} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7297$
 
-Общий фактический объем $N_{fact} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7633$
+Общий фактический объем $N_{real} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7633$
 
-Отношение чистого и фактического объема $N_{fact}/N_{clear} = 1,04$  
+Отношение чистого и фактического объема $dfrac{N_{real}}{N_{clear}} = 1,04$  
 
 ## Примеры запросов
 
@@ -286,7 +286,7 @@ db.Shifts.update({ _id: ObjectId("6376c8038d02665f55516e3e") }, {
 * Таблица Comments - 3070 байт
 * Таблица Paymants - 311 байт
 
-Общий фактический объем $N_{fact} = 5123$
+Общий фактический объем $N_{real} = 5123$
 
 ## Примеры запросов
 ```sql
@@ -304,7 +304,7 @@ from users as "u"
 where lower("u".full_name) like lower('%Bori%') or lower("u".login) like lower('%Bori%');
 
 --- Поиск недель работников, которые работают в неделю с 27 ноября с 14:00 до 17:00 в любой день
-with q as (select "u".id
+with q (q_id) as (select "u".id
 from weeks as "w"
 left join user "u" on "u".ShiftId = "w".ShiftId
 where
@@ -318,7 +318,7 @@ where
     AND w.created_at = "2022-11-27T00:00:00.000Z")
 select *
 from user
-where u.id in q;
+where u.id in (select q_id from q);
 
 --- Поиск блюда из категории с подходящим названием
 select *
@@ -330,7 +330,7 @@ select * from payment as "p" where "p".Number = 2 and "p".Price >= 50 AND "p".Pr
 
 --- Обновление ингредиента
 update resources
-SET created_at = '2022-11-19T13:34:51.835Z',
+set created_at = '2022-11-19T13:34:51.835Z',
     updated_at = '2022-11-27T18:44:36.529Z',
     name = 'new name',
     amount = 1000,
