@@ -82,7 +82,7 @@ Dish: {                   // Общий размер - 335 байт
     Description: String,  // Описание (255 символов) - 255 байт
     Price: Number,        // Цена - 4 байта
     DishType: Enum,       // Тип блюда - 4 байта
-    Comments: {
+    Comments: {           // 
         _id: ObjectId,         // ID - 12 байт
         CreatedAt: Date,       // Дата создания объекта - 8 байт
         UpdatedAt: Date,       // Дата обновления объекта - 8 байт
