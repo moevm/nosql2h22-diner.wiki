@@ -166,7 +166,7 @@ Payment: {                 // Общий размер - 311
 
 Общий фактический объем $N_{real} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7633$
 
-Отношение чистого и фактического объема $dfrac{N_{real}}{N_{clear}} = 1,04$  
+Отношение чистого и фактического объема $\frac{N_{real}}{N_{clear}} = 1,04$  
 
 ## Примеры запросов
 
