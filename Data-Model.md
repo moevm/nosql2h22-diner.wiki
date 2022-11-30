@@ -162,11 +162,19 @@ Payment: {                 // Общий размер - 311
 
 Тогда, чистый объем равен $N_{payment} = 299$
 
-Общий чистый объем $N_{clear} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7297$
+## Расчет избыточности
+Введем 7 переменных $N_amountOfUsers, N_amountOfDishes, N_amountOfResources, N_amountOfPayments, N_resourcesNeedForDish, N_amountOfWeeks, N_amountOfComments$, через которые можно выразить формулы расчета чистого и фактического объемов.  
 
-Общий фактический объем $N_{real} = N_{user} + N_{authInfo} + N_{shift} + N_{week} + N_{dish} + N_{resource} + N_{dishResource} + N_{payment} = 7633$
+Пусть в системе будет  $N_amountOfUsers = 10$ пользователей, для каждого из них расписано $N_amountOfWeeks= 56$ недель расписания. В меню представлено $N_amountOfDishes = 5$ блюд и $N_amountOfResources = 10$ ингредиентов. Каждое блюдо состоит из $N_resourcesNeedForDish = 5$ ингредиентов. Для каждого блюда и ингредиента по $N_amountOfComments = 10$ комментариев. Также совершено $N_amountOfPayments = 20$ операций оплаты. Тогда чистый и фактический объемы равны: 
 
-Отношение чистого и фактического объема $\frac{N_{real}}{N_{clear}} = 1,04$  
+Общий чистый объем для заданных значений переменных $N_{clear} = N_amountOfUsers*(N_{user} + N_{authInfo} + N_{shift} + 56*N_{week}) + N_amountOfDishes*N_{dish} + N_amountOfResources*N_{resource} + N_amountOfDishes*N_resourcesNeedForDish*N_{dishResource} + N_amountOfPayments*N_{payment} = 91725 байт$
+
+Общий фактический объем для заданных значений переменных $N_{real} = N_amountOfUsers*(N_{user} + N_{authInfo} + N_{shift} + 56*N_{week}) + N_amountOfDishes*N_{dish} + N_amountOfResources*N_{resource} + N_amountOfDishes*N_resourcesNeedForDish*N_{dishResource} + N_amountOfPayments*N_{payment} = 101315 байт$
+
+Отношение чистого и фактического объема $\frac{N_{real}}{N_{clear}} = 1,1$
+
+## Направление роста модели при увеличении количества объектов каждой сущности
+Исходя из формул можно видеть, что, при увеличение любой из переменных, объем растет линейно.   
 
 ## Примеры запросов
 
