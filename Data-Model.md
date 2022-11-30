@@ -163,9 +163,9 @@ Payment: {                 // Общий размер - 311
 Тогда, чистый объем равен $N_{payment} = 299$
 
 ## Расчет избыточности
-Введем 7 переменных $N_amountOfUsers, N_amountOfDishes, N_amountOfResources, N_amountOfPayments, N_resourcesNeedForDish, N_amountOfWeeks, N_amountOfComments$, через которые можно выразить формулы расчета чистого и фактического объемов.  
+Введем 7 переменных $N_{amountOfUsers}, N_{amountOfDishes}, N_{amountOfResources}, N_{amountOfPayments}, N_{resourcesNeedForDish}, N_{amountOfWeeks}, N_{amountOfComments}$, через которые можно выразить формулы расчета чистого и фактического объемов.  
 
-Пусть в системе будет  $N_amountOfUsers = 10$ пользователей, для каждого из них расписано $N_amountOfWeeks= 56$ недель расписания. В меню представлено $N_amountOfDishes = 5$ блюд и $N_amountOfResources = 10$ ингредиентов. Каждое блюдо состоит из $N_resourcesNeedForDish = 5$ ингредиентов. Для каждого блюда и ингредиента по $N_amountOfComments = 10$ комментариев. Также совершено $N_amountOfPayments = 20$ операций оплаты. Тогда чистый и фактический объемы равны: 
+Пусть в системе будет  $N_{amountOfUsers} = 10$ пользователей, для каждого из них расписано $N_{amountOfWeeks} = 56$ недель расписания. В меню представлено $N_{amountOfDishes} = 5$ блюд и $N_{amountOfResources} = 10$ ингредиентов. Каждое блюдо состоит из $N_{resourcesNeedForDish} = 5$ ингредиентов. Для каждого блюда и ингредиента по $N_{amountOfComments} = 10$ комментариев. Также совершено $N_{amountOfPayments} = 20$ операций оплаты. Тогда чистый и фактический объемы равны: 
 
 Общий чистый объем для заданных значений переменных $N_{clear} = N_amountOfUsers*(N_{user} + N_{authInfo} + N_{shift} + 56*N_{week}) + N_amountOfDishes*N_{dish} + N_amountOfResources*N_{resource} + N_amountOfDishes*N_resourcesNeedForDish*N_{dishResource} + N_amountOfPayments*N_{payment} = 91725 байт$
 
