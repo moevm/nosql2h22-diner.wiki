@@ -375,7 +375,7 @@ where id = '6378db7b081e47d1c8a01238'
 ```
 
 ## Примеры данных
-```bson
+```json
 // user
 {
     _id: ObjectId("637f8ed55f60ba6cc9f1d8f5"),
