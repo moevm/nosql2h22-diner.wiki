@@ -375,7 +375,92 @@ where id = '6378db7b081e47d1c8a01238'
 ```
 
 ## Примеры данных
-
+```bson
+// user
+{
+    _id: ObjectId("637f8ed55f60ba6cc9f1d8f5"),
+    CreatedAt: ISODate("0001-01-01T00:00:00.000Z"),
+    UpdatedAt: ISODate("2022-11-24T15:34:03.097Z"),
+    FullName: 'Mark Zaslavskiy',
+    Login: 'm.zaslavskiy',
+    Role: 0,
+    Status: 0,
+    ShiftId: ObjectId("637f8ed55f60ba6cc9f1d8f8")
+}
+// week
+{
+    _id: ObjectId("63795e063b6dbf0f222c599d"),
+    CreatedAt: ISODate("2022-11-27T00:00:00.000Z"),
+    UpdatedAt: ISODate("2022-11-19T22:53:11.543Z"),
+    Monday: 1044480,
+    Tuesday: 122880,
+    Wednesday: 1046528,
+    Thursday: 16580352,
+    Friday: 0,
+    Saturday: 0,
+    Sunday: 16711168,
+    ShiftId: ObjectId("637791d8b05a5924a27b0037")
+}
+// shift
+{
+    _id: ObjectId("637f8ed55f60ba6cc9f1d8f8"),
+    CreatedAt: ISODate("2022-11-24T15:33:41.657Z"),
+    UpdatedAt: ISODate("2022-11-24T15:33:41.657Z"),
+    UserId: ObjectId("637f8ed55f60ba6cc9f1d8f5"),
+    TargetWeekId: ObjectId("637f8ed55f60ba6cc9f1d8f7"),
+    Weeks: [ '637f8ed55f60ba6cc9f1d8f7' ]
+}
+// resource
+{
+    _id: ObjectId("637bf465522cf26e1d7ec064"),
+    CreatedAt: ISODate("2022-11-21T21:57:57.828Z"),
+    UpdatedAt: ISODate("2022-11-21T21:57:57.828Z"),
+    Name: 'Vodka',
+    Amount: 1000,
+    Unit: 1,
+    Comments: null
+}
+// payment
+{
+    _id: ObjectId("63792d833626333217d0bc25"),
+    CreatedAt: ISODate("2022-11-19T19:24:51.485Z"),
+    UpdatedAt: ISODate("2022-11-19T19:24:51.485Z"),
+    Status: 2,
+    Type: 1,
+    Price: 1000,
+    Description: 'fine fine fine',
+    Number: 5,
+    UserId: ObjectId("6376c8148d02665f55516e3f")
+}
+// dish
+{
+    _id: ObjectId("637bf416522cf26e1d7ec061"),
+    CreatedAt: ISODate("2022-11-21T21:56:38.174Z"),
+    UpdatedAt: ISODate("2022-11-21T22:25:41.454Z"),
+    Name: 'Wine',
+    Description: 'White wine',
+    Price: 2,
+    DishType: 2,
+    Comments: null
+}
+// dishResource
+{
+    _id: ObjectId("637bfae520782386813d4ae1"),
+    CreatedAt: ISODate("2022-11-21T22:25:41.391Z"),
+    UpdatedAt: ISODate("2022-11-21T22:25:41.391Z"),
+    Required: 1,
+    DishId: ObjectId("637bf416522cf26e1d7ec061"),
+    ResourceId: ObjectId("6379755c643984c667bc8f04")
+}
+// authInfo
+{
+    _id: ObjectId("637f8ed55f60ba6cc9f1d8f6"),
+    CreatedAt: ISODate("2022-11-24T15:33:41.652Z"),
+    UpdatedAt: ISODate("2022-11-24T15:33:41.652Z"),
+    PasswordHash: ’someHash’,
+    UserId: ObjectId("637f8ed55f60ba6cc9f1d8f5")
+}
+```
 
 
 ## Сравнение моделей 
