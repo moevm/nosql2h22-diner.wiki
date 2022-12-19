@@ -167,7 +167,7 @@ Payment: {                 // Общий размер - 311
 
 Пусть в системе будет  $N_{amountOfUsers} = 10$ пользователей, для каждого из них расписано $N_{amountOfWeeks} = 56$ недель расписания. В меню представлено $N_{amountOfDishes} = 5$ блюд и $N_{amountOfResources} = 10$ ингредиентов. Каждое блюдо состоит из $N_{resourcesNeedForDish} = 5$ ингредиентов. Для каждого блюда и ингредиента по $N_{amountOfComments} = 10$ комментариев. Также совершено $N_{amountOfPayments} = 20$ операций оплаты. Тогда чистый и фактический объемы равны: 
 
-Общий чистый объем для заданных значений переменных $N_{clear} = N_{amountOfUsers}*(N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks}*N_{week}) + N_{amountOfDishes}*N_{dish} + N_{amountOfResources}*N_{resource} + N_{amountOfDishes}*N_{resourcesNeedForDish}*N_{dishResource} + N_{amountOfPayments}*N_{payment} = 91725$ байт
+Общий чистый объем для заданных значений переменных $N_{clear} = N_{amountOfUsers}*(N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks}*N_{week}) + N_{amountOfDishes}*N_{dish} + N_{amountOfResources}*N_{resource} + N_{amountOfDishes}*N_{resourcesNeedForDish}*N_{dishResource} + N_{amountOfPayments}*N_{payment} = 10*(N_{user} + N_{authInfo} + N_{shift} + 56*N_{week}) + 5*N_{dish} + 10*N_{resource} + 25*N_{dishResource} + 20*N_{payment} = 91725*(N_{user} + N_{dishResource} + N_{payment} )$ байт
 
 Общий фактический объем для заданных значений переменных $N_{real} = N_{amountOfUsers}*(N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks}*N_{week}) + N_{amountOfDishes}*N_{dish} + N_{amountOfResources}*N_{resource} + N_{amountOfDishes}*N_{resourcesNeedForDish}*N_{dishResource} + N_{amountOfPayments}*N_{payment} = 101315$ байт
 
