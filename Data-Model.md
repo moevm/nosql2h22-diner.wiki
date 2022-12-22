@@ -162,12 +162,20 @@ Payment: {                 // Общий размер - 311
 
 Тогда, чистый объем равен $N_{payment} = 299$
 
+## Оценка удельного объема
+
+Пусть количество блюд -- N, тогда количество ресурсов N * 10 (10 - максимально количество связей dishResource для одного блюда);
+Количество пользователей -- 10 (т.к. максимальное количество персонала для кафе -- 10 человек);
+Количество смен -- 10 * 56 = 560, что равно количеству недель,
+Количество документов информации о входе равно количеству пользователей -- 10.
+Пусть в системе совершенно 20 операций, тогда удельный объем равен = N * 20 + 437650
+ 
 ## Расчет избыточности
 Введем 7 переменных $N_{amountOfUsers}, N_{amountOfDishes}, N_{amountOfResources}, N_{amountOfPayments}, N_{resourcesNeedForDish}, N_{amountOfWeeks}, N_{amountOfComments}$, через которые можно выразить формулы расчета чистого и фактического объемов.  
 
 Пусть в системе будет  $N_{amountOfUsers} = 10$ пользователей, для каждого из них расписано $N_{amountOfWeeks} = 56$ недель расписания. В меню представлено $N_{amountOfDishes} = 5$ блюд и $N_{amountOfResources} = 10$ ингредиентов. Каждое блюдо состоит из $N_{resourcesNeedForDish} = 5$ ингредиентов. Для каждого блюда и ингредиента по $N_{amountOfComments} = 10$ комментариев. Также совершено $N_{amountOfPayments} = 20$ операций оплаты. Тогда чистый и фактический объемы равны: 
 
-Общий чистый объем для заданных значений переменных $V_{clear} = N_{amountOfUsers} * (N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks} * N_{week}) + N_{amountOfDishes} * N_{dish} + N_{amountOfResources} * N_{resource} + N_{amountOfDishes} * N_{resourcesNeedForDish} * N_{dishResource} + N_{amountOfPayments} * N_{payment} = 91725 * ({N_{user} + N_{dishResource} + N_{payment}})$ байт
+Общий чистый объем для заданных значений переменных $V_{clear} = N_{amountOfUsers} * (N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks} * N_{week}) + N_{amountOfDishes} * N_{dish} + N_{amountOfResources} * N_{resource} + N_{amountOfDishes} * N_{resourcesNeedForDish} * N_{dishResource} + N_{amountOfPayments} * N_{payment} = 91725$ байт
 
 Общий фактический объем для заданных значений переменных $N_{real} = N_{amountOfUsers}*(N_{user} + N_{authInfo} + N_{shift} + N_{amountOfWeeks}*N_{week}) + N_{amountOfDishes}*N_{dish} + N_{amountOfResources}*N_{resource} + N_{amountOfDishes}*N_{resourcesNeedForDish}*N_{dishResource} + N_{amountOfPayments}*N_{payment} = 101315$ байт
 
